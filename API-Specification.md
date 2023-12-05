@@ -613,7 +613,7 @@ Response status codes:
 
 ### 15. Upload Photo
 ```http
-{{host}}/photos
+POST /photos
 ```
 Description: Upload new photos
 Body:
