@@ -1,4 +1,56 @@
 # CVN-Photo
+## Landing page
+### Term
+User not logged in
+### Landing Page Screen
+![Group 3](https://github.com/ngogiaphong123/CVN-Photo/assets/76879620/98736f2e-b855-493e-a736-e8c4626e1e6d)
+### Summary
+This page is used to display information about the system.
+### Item Description
+Item-1: Button to go to login page
+Item-2: Button to go to login page
+### Operation Description
+Operation-1: Click on button (Item-1) to go to login page
+Operation-2: Click on button (Item-2) to go to register page
+## Register page
+### Term
+User not logged in
+### Register Page Screen
+![Group 7](https://github.com/ngogiaphong123/CVN-Photo/assets/76879620/494f9715-aba5-4348-a8df-ee1300748b06)
+### Summary
+This page is used to register a new account.
+### Item Description
+Item-1: Email of user
+Item-2: Display name of user
+Item-3: Password of user
+Item-4: Confirm password of user
+Item-5: Ghost button to go to login page
+Item-6: Submit button
+### Operation Description
+Operation-1: Email of user (Item-1) and type new email to change
+Operation-2: Display name of user (Item-2) and type new display name to change
+Operation-3: Password of user (Item-3) and type new password to change
+Operation-4: Confirm password of user (Item-4) and type new confirm password to change
+Operation-5: Click on ghost button (Item-5) to go to login page
+Operation-6: Click on submit button (Item-6) to save changes
+
+## Login page
+### Term
+User not logged in
+### Login Page Screen
+![Group 2](https://github.com/ngogiaphong123/CVN-Photo/assets/76879620/d9e1ebbf-e47e-406c-8a85-07b813c7adb5)
+### Summary
+User can login to the system by using email and password.
+### Item Description
+Item-1: Email of user
+Item-2: Password of user
+Item-3: Ghost button to go to register page
+Item-4: Submit button
+### Operation Description
+Operation-1: Email of user (Item-1) and type user's email to change
+Operation-2: Password of user (Item-2) and type user's password to change
+Operation-3: Click on ghost button (Item-3) to go to register page
+Operation-4: Click on submit button (Item-4) to save changes
 ## Photos page
 ### Term
 User logged in
@@ -73,26 +125,3 @@ Operation-1: Avatar of user and click on it (Item-1) to change avatar
 Operation-2: Email of user (Item-2)
 Operation-3: Full name of user (Item-3) and type new full name to change
 Operation-4: Click on submit button (Item-4) to save changes
-
-## Register page
-### Term
-User not logged in
-### Register Page Screen
-![Group 7](https://github.com/ngogiaphong123/CVN-Photo/assets/76879620/494f9715-aba5-4348-a8df-ee1300748b06)
-### Summary
-This page is used to register a new account.
-### Item Description
-Item-1: Email of user
-Item-2: Display name of user
-Item-3: Password of user
-Item-4: Confirm password of user
-Item-5: Ghost button to go to login page
-Item-6: Submit button
-### Operation Description
-Operation-1: Email of user (Item-1) and type new email to change
-Operation-2: Display name of user (Item-2) and type new display name to change
-Operation-3: Password of user (Item-3) and type new password to change
-Operation-4: Confirm password of user (Item-4) and type new confirm password to change
-Operation-5: Click on ghost button (Item-5) to go to login page
-Operation-6: Click on submit button (Item-6) to save changes
-
