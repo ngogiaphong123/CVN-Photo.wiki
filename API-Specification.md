@@ -9,16 +9,18 @@
 - [7. Update Profile](#7-update-profile)
 - [8. Get User Categories](#8-get-user-categories)
 - [9. Get Photos In Category](#9-get-photos-in-category)
-- [10. Create Category](#10-create-category)
-- [11. Update Category](#11-update-category)
-- [12. Delete Category](#12-delete-category)
-- [13. Get Photos](#13-get-photos)
-- [14. Get Photo](#14-get-photo)
-- [15. Upload Photo](#15-upload-photo)
-- [16. Update Photo](#16-update-photo)
-- [17. Delete Photo](#17-delete-photo)
-- [18. Add Photo To Category](#18-add-photo-to-category)
-- [19. Remove Photo From Category](#19-remove-photo-from-category)
+- [10. Get Photos Not In Category By Page](#10-get-photos-not-in-category-by-page)
+- [11. Create Category](#11-create-category)
+- [12. Update Category](#12-update-category)
+- [13. Delete Category](#13-delete-category)
+- [14. Get Photos](#14-get-photos)
+- [15. Get Photo By Page](#15-get-photo-by-page)
+- [16. Get Photo](#16-get-photo)
+- [17. Upload Photo](#17-upload-photo)
+- [18. Update Photo](#18-update-photo)
+- [19. Delete Photo](#19-delete-photo)
+- [20. Add Photo To Category](#20-add-photo-to-category)
+- [21. Remove Photo From Category](#21-remove-photo-from-category)
 
 
 ### 1. Register
@@ -381,8 +383,60 @@ Response status codes:
 | 401         | Unauthorized                     | The access token is invalid.                                                                  |
 | 401         | Unauthorized                     | The access token is expired.                                                                  |
 | 500         | Internal server error            | The server encountered an unexpected condition that prevented it from fulfilling the request. |
+### 10. Get Photos Not In Category By Page
+<!-- {{host}}/categories/d96794d6-9a90-4056-a5c2-efaafe7d02dd/photos/not-in-category/1/16 -->
+```http
+GET /categories/${categoryId}/photos/not-in-category/${page}/${limit}
+```
+Description: Get all photos not in the given category by page.
+Authorization header:
+```http
+Bearer ${accessToken}
+```
+Response:
+```json
+{
+    "statusCode": 200,
+    "message": "Get category photos successfully",
+    "data": [
+        {
+            "id": "be45d362-db46-4710-8bda-bc41c79127ab",
+            "name": "Capture-2023-12-06-155258.png",
+            "description": "",
+            "url": "https://res.cloudinary.com/giaphong/image/upload/q_auto,f_auto/v1701997533/web-photo/87295a49-92b7-487e-8222-397eaa97ecc6/ir1xjofmxheqzx1qqvtr.png",
+            "publicId": "web-photo/87295a49-92b7-487e-8222-397eaa97ecc6/ir1xjofmxheqzx1qqvtr",
+            "size": "755485",
+            "userId": "87295a49-92b7-487e-8222-397eaa97ecc6",
+            "takenAt": "2023-12-08 01:05:33.000",
+            "createdAt": "2023-12-08 01:05:33.000",
+            "updatedAt": "2023-12-13 03:47:59.000",
+            "isFavorite": 0
+        },
+        {
+            "id": "b65e2557-4eac-4da0-ac2a-2893723f3be8",
+            "name": "Capture-2023-12-06-155320.png",
+            "description": "",
+            "url": "https://res.cloudinary.com/giaphong/image/upload/q_auto,f_auto/v1701923260/web-photo/87295a49-92b7-487e-8222-397eaa97ecc6/rguzddlgipdkrzqqueqa.png",
+            "publicId": "web-photo/87295a49-92b7-487e-8222-397eaa97ecc6/rguzddlgipdkrzqqueqa",
+            "size": "179810",
+            "userId": "87295a49-92b7-487e-8222-397eaa97ecc6",
+            "takenAt": "2023-12-07 04:27:41.000",
+            "createdAt": "2023-12-07 04:27:41.000",
+            "updatedAt": "2023-12-12 09:46:13.000",
+            "isFavorite": 0
+        }
+    ]
+}
+```
+Response status codes:
+| Status code | Message                          | Description                                                                                   |
+| :---------- | :------------------------------- | :-------------------------------------------------------------------------------------------- |
+| 200         | Get category photos successfully | The category photos have been retrieved successfully.                                         |
+| 401         | Unauthorized                     | The access token is invalid.                                                                  |
+| 401         | Unauthorized                     | The access token is expired.                                                                  |
+| 500         | Internal server error            | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
-### 10. Create Category
+### 11. Create Category
 ```http
 POST /categories
 ```
@@ -391,10 +445,6 @@ Authorization header:
 ```
 Bearer ${accessToken}
 ```
-<!-- name:Teees12
-memo:Test
-url:Test
-publicId:123 -->
 Body:
 | Body       | Type     | Constraints                          |
 | :--------- | :------- | :----------------------------------- |
@@ -430,7 +480,7 @@ Response status codes:
 | 401         | Unauthorized                 | The access token is expired.                                                                  |
 | 500         | Internal server error        | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
-### 11. Update Category
+### 12. Update Category
 ```http
 POST /categories/${categoryId}
 ```
@@ -475,7 +525,7 @@ Response status codes:
 | 401         | Unauthorized                 | The access token is expired.                                                                  |
 | 500         | Internal server error        | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
-### 12. Delete Category
+### 13. Delete Category
 ```http
 DELETE /categories/${categoryId}
 ```
@@ -501,7 +551,7 @@ Response status codes:
 | 401         | Unauthorized                 | The access token is expired.                                                                  |
 | 500         | Internal server error        | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
-### 13. Get Photos
+### 14. Get Photos
 ```http
 GET /photos
 ```
@@ -574,8 +624,53 @@ Response status codes:
 | 401         | Unauthorized                 | The access token is invalid.                                                                  |
 | 401         | Unauthorized                 | The access token is expired.                                                                  |
 | 500         | Internal server error        | The server encountered an unexpected condition that prevented it from fulfilling the request. |
+### 15. Get Photo By Page
+```http
+GET /photos/${page}/${limit}
+```
+Description: Get photos by page and limit.
+Authorization header:
+```
+Bearer ${accessToken}
+```
+Response:
+```json
+{
+    "statusCode": 200,
+    "message": "Get user photos successfully",
+    "data": [
+        {
+            "id": "26517faa-58d5-46b7-9bc7-0bbda20de5da",
+            "name": "Asset-33-1.png",
+            "description": "",
+            "url": "https://res.cloudinary.com/giaphong/image/upload/v1701757575/web-photo/127ea5dc-d33f-4c73-ade7-6f24bf686b67/hial4zgjvznr7ae8i1js.png",
+            "publicId": "web-photo/127ea5dc-d33f-4c73-ade7-6f24bf686b67/hial4zgjvznr7ae8i1js",
+            "size": "144366",
+            "userId": "127ea5dc-d33f-4c73-ade7-6f24bf686b67",
+            "takenAt": "2023-12-05 06:26:16.000",
+            "createdAt": "2023-12-05 06:26:16.000",
+            "updatedAt": "2023-12-05 06:26:16.000"
+        },
+        {
+            "id": "4eb96316-ca5e-4a89-b9d4-ea7f9f3257a3",
+            "name": "1686066877202.png",
+            "description": "",
+            "url": "https://res.cloudinary.com/giaphong/image/upload/v1701761758/web-photo/127ea5dc-d33f-4c73-ade7-6f24bf686b67/mq2jxl6tznr08xsvz5gs.png",
+            "publicId": "web-photo/127ea5dc-d33f-4c73-ade7-6f24bf686b67/mq2jxl6tznr08xsvz5gs",
+            "size": "55823",
+            "userId": "127ea5dc-d33f-4c73-ade7-6f24bf686b67",
+            "takenAt": "2023-12-05 07:35:58.
+```
+Response status codes:
+| Status code | Message                      | Description                                                                                   |
+| :---------- | :--------------------------- | :-------------------------------------------------------------------------------------------- |
+| 200         | Get user photos successfully | The user photos have been retrieved successfully.                                             |
+| 401         | Unauthorized                 | The access token is invalid.                                                                  |
+| 401         | Unauthorized                 | The access token is expired.                                                                  |
+| 500         | Internal server error        | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
-### 14. Get Photo
+
+### 16. Get Photo
 ```http
 GET /photos/${photoId}
 ```
@@ -611,7 +706,7 @@ Response status codes:
 | 401         | Unauthorized           | The access token is expired.                                                                  |
 | 500         | Internal server error  | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
-### 15. Upload Photo
+### 17. Upload Photo
 ```http
 POST /photos
 ```
@@ -663,7 +758,7 @@ Response status codes:
 | 401         | Unauthorized               | The access token is expired.                                                                  |
 | 500         | Internal server error      | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
-### 16. Update Photo
+### 18. Update Photo
 ```http
 POST /photos/${photoId}
 ```
@@ -708,7 +803,7 @@ Response status codes:
 | 401         | Unauthorized              | The access token is expired.                                                                  |
 | 500         | Internal server error     | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
-### 17. Delete Photo
+### 19. Delete Photo
 ```http
 DELETE /photos/${photoId}
 ```
@@ -734,7 +829,7 @@ Response status codes:
 | 401         | Unauthorized              | The access token is expired.                                                                  |
 | 500         | Internal server error     | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
-### 18. Add Photo To Category
+### 20. Add Photo To Category
 ```http
 POST /photo-category
 ```
@@ -773,7 +868,7 @@ Response status codes:
 | 500         | Internal server error              | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
 
-### 19. Remove Photo From Category
+### 21. Remove Photo From Category
 ```http
 POST /photo-category/delete
 ```
