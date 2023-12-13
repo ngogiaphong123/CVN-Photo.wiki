@@ -76,28 +76,6 @@ This page is used to display photos of users, list of categories that user creat
 - Operation-6: Click on ghost button (Item-6) to go to photos page
 - Operation-7: Click on ghost button (Item-7) to go to categories page
 - Operation-8: The place display list of categories that user created before (Item-8)
-## Category page
-### Term
-User logged in and user is owner of category
-### Category Page Screen
-![CategoryPage drawio](https://github.com/ngogiaphong123/CVN-Photo/assets/76879620/c8ae8754-d406-442a-bc98-cfc4880f4e5c)
-### Summary
-This page is used to display photos of a specific category.
-### Item Description
-- Item-1: Category name
-- Item-2: Category memo
-- Item-3: Add photos button
-- Item-4: The date that category created
-- Item-5: The date that category updated
-- Item-6: List of photos that belong to this category
-### Operation Description
-- Operation-1: Click on category name (Item-1) to change category name
-- Operation-2: Click on category memo (Item-2) to change category memo
-- Operation-3: Click on add photos button (Item-3) to open modal to add photos
-- Operation-4: The date that category created (Item-4)
-- Operation-5: The date that category updated (Item-5)
-- Operation-6: List of photos that belong to this category (Item-6)
-- Operation-7: Click on a photo (Item-6) to go to photo detail page
 ## Profile page
 ### Term
 User logged in
@@ -161,6 +139,28 @@ This modal is used to change date taken of photo.
 - Operation-1: Date picker (Item-1), choose new date to change
 - Operation-2: Click on submit button (Item-2) to save changes
 - Operation-3: Click outside modal to close modal
+## Category page
+### Term
+User logged in and user is owner of category
+### Category Page Screen
+![CategoryPage drawio](https://github.com/ngogiaphong123/CVN-Photo/assets/76879620/c8ae8754-d406-442a-bc98-cfc4880f4e5c)
+### Summary
+This page is used to display photos of a specific category.
+### Item Description
+- Item-1: Category name
+- Item-2: Category memo
+- Item-3: Add photos button
+- Item-4: The date that category created
+- Item-5: The date that category updated
+- Item-6: List of photos that belong to this category
+### Operation Description
+- Operation-1: Click on category name (Item-1) to change category name
+- Operation-2: Click on category memo (Item-2) to change category memo
+- Operation-3: Click on add photos button (Item-3) to open modal to add photos
+- Operation-4: The date that category created (Item-4)
+- Operation-5: The date that category updated (Item-5)
+- Operation-6: List of photos that belong to this category (Item-6)
+- Operation-7: Click on a photo (Item-6) to go to photo detail page
 # Categories page
 ### Term
 User logged in
@@ -196,3 +196,6 @@ This modal is used to create new category.
 - Operation-4: Click on submit button (Item-4) to save changes
 - Operation-5: Click on a photo (Item-3) to choose it as thumbnail
 - Operation-6: Click outside modal to close modal
+
+
+
