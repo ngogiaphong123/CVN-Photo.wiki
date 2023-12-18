@@ -10,8 +10,8 @@ This page is used to display information about the system.
 - Item-1: Button to go to login page
 - Item-2: Button to go to login page
 ### Operation Description
-- Operation-1: Click on button (Item-1) to go to login page
-- Operation-2: Click on button (Item-2) to go to register page
+- Operation-1: Click on Item-1 to go to login page
+- Operation-2: Click on Item-2 to go to register page
 ## Register page
 ### Term
 User not logged in
@@ -27,12 +27,12 @@ This page is used to register a new account.
 - Item-5: Ghost button to go to login page
 - Item-6: Submit button
 ### Operation Description
-- Operation-1: Email of user (Item-1) and type new email to change
-- Operation-2: Display name of user (Item-2) and type new display name to change
-- Operation-3: Password of user (Item-3) and type new password to change
-- Operation-4: Confirm password of user (Item-4) and type new confirm password to change
-- Operation-5: Click on ghost button (Item-5) to go to login page
-- Operation-6: Click on submit button (Item-6) to save changes
+- Operation-1: Item-1 indicates email of user, user type their email to change
+- Operation-2: Item-2 indicates display name of user, user type their display name to change
+- Operation-3: Item-3 indicates password of user, user type their password to change
+- Operation-4: Item-4 indicates confirm password of user, user type their confirm password to change
+- Operation-5: User click on Item-5 to go to login page
+- Operation-6: User click on Item-6 to submit register form and create new account
 
 ## Login page
 ### Term
@@ -47,10 +47,10 @@ User can login to the system by using email and password.
 - Item-3: Ghost button to go to register page
 - Item-4: Submit button
 ### Operation Description
-- Operation-1: Email of user (Item-1) and type user's email to change
-- Operation-2: Password of user (Item-2) and type user's password to change
-- Operation-3: Click on ghost button (Item-3) to go to register page
-- Operation-4: Click on submit button (Item-4) to save changes
+- Operation-1: Item-1 indicates email of user, user type their email to change
+- Operation-2: Item-2 indicates password of user, user type their password to change
+- Operation-3: User click on Item-3 to go to register page
+- Operation-4: User click on Item-4 to submit login form and login to the system
 ## Photos page
 ### Term
 User logged in
@@ -68,14 +68,14 @@ This page is used to display photos of users, list of categories that user creat
 - Item-7: Ghost button to go to categories page
 - Item-8: List of categories that user created before
 ### Operation Description
-- Operation-1: Click on upload photos button (Item-1) to upload photos
-- Operation-2: Click on avatar of user (Item-2) to go to profile page
-- Operation-3: The place that user can see month and year of photos (Item-3)
-- Operation-4: The place display list of photos that taken at the same month and year (Item-4)
-- Operation-5: Click on ghost button (Item-5) to go to profile page
-- Operation-6: Click on ghost button (Item-6) to go to photos page
-- Operation-7: Click on ghost button (Item-7) to go to categories page
-- Operation-8: The place display list of categories that user created before (Item-8)
+- Operation-1: Click on Item-1 to open modal to upload photos
+- Operation-2: Click on Item-2 to go to profile page
+- Operation-3: Item-3 indicates month and year of photos that taken at.
+- Operation-4: Item-4 indicates list of photos that taken at the same month and year above (Item-3)
+- Operation-5: Click on Item-5 to go to profile page
+- Operation-6: Click on Item-6 to go to photos page
+- Operation-7: Click on Item-7 to go to categories page
+- Operation-8: Item-8 indicates list of categories that user created before
 ## Profile page
 ### Term
 User logged in
@@ -90,10 +90,10 @@ This page is used to display information of user.
 - Item-4: Submit button
 
 ### Operation Description
-- Operation-1: Avatar of user and click on it (Item-1) to change avatar
-- Operation-2: Email of user (Item-2)
-- Operation-3: Full name of user (Item-3) and type new full name to change
-- Operation-4: Click on submit button (Item-4) to save changes
+- Operation-1: Click on Item-1 to open modal to change avatar
+- Operation-2: Item-2 indicates email of user, user type their email to change
+- Operation-3: Item-3 indicates full name of user, user type their full name to change
+- Operation-4: Click on Item-4 to submit changes and save to database
 
 # Photo detail page
 ### Term
@@ -115,16 +115,16 @@ This page is used to display photo detail.
 - Item-10: Photo size
 
 ### Operation Description
-- Operation-1: Click on back button (Item-1) to go back to previous page
-- Operation-2: Photo in high resolution (Item-2)
-- Operation-3: Click on delete button (Item-3) to delete photo
-- Operation-4: Click on download button (Item-4) to download photo
-- Operation-5: Click on add to favorite button (Item-5) to add photo to favorite
-- Operation-6: Click on button next (Item-6) to see next photo
-- Operation-7: Photo description (Item-7), type new description to change
-- Operation-8: Photo name (Item-8)
-- Operation-9: Photo date taken (Item-9), click to open change date taken modal
-- Operation-10: Photo size (Item-10)
+- Operation-1: Click on Item-1 to go back to previous page
+- Operation-2: Item-2 indicates photo in high resolution
+- Operation-3: Click on Item-3 to delete photo
+- Operation-4: Click on Item-4 to download photo
+- Operation-5: Click on Item-5 to add photo to favorite
+- Operation-6: Click on Item-6 to see next photo
+- Operation-7: Item-7 indicates photo description
+- Operation-8: Item-8 indicates photo name
+- Operation-9: Item-9 indicates photo date taken and click on it to open modal to change date taken
+- Operation-10: Item-10 indicates photo size
 # Change date taken modal
 ### Term
 User logged in and user want to change date taken of photo
@@ -136,8 +136,8 @@ This modal is used to change date taken of photo.
 - Item-1: Date picker
 - Item-2: Submit button
 ### Operation Description
-- Operation-1: Date picker (Item-1), choose new date to change
-- Operation-2: Click on submit button (Item-2) to save changes
+- Operation-1: Click on Item-1 to choose taken date
+- Operation-2: Click on Item-2 to submit changes and save to database
 - Operation-3: Click outside modal to close modal
 ## Category page
 ### Term
@@ -154,13 +154,13 @@ This page is used to display photos of a specific category.
 - Item-5: The date that category updated
 - Item-6: List of photos that belong to this category
 ### Operation Description
-- Operation-1: Click on category name (Item-1) to change category name
-- Operation-2: Click on category memo (Item-2) to change category memo
-- Operation-3: Click on add photos button (Item-3) to open modal to add photos
-- Operation-4: The date that category created (Item-4)
-- Operation-5: The date that category updated (Item-5)
-- Operation-6: List of photos that belong to this category (Item-6)
-- Operation-7: Click on a photo (Item-6) to go to photo detail page
+- Operation-1: Click on Item-1 and type new category name to change category name
+- Operation-2: Click on Item-2 and type new category memo to change category memo
+- Operation-3: Click on Item-3 to open modal to add photos
+- Operation-4: Item-4 indicates the date that category created
+- Operation-5: Item-5 indicates the date that category updated
+- Operation-6: Item-6 indicates list of photos that belong to this category
+- Operation-7: Click on one of photos (Item-6) to go to photo detail page
 # Categories page
 ### Term
 User logged in
@@ -171,10 +171,10 @@ This page is used to display categories that user created before.
 ### Item Description
 - Item-1: Button to create new category
 - Item-2: Category information (name, thumbnail, number of photos)
-  
+
 ### Operation Description
-- Operation-1: Click on button (Item-1) to open modal to create new category
-- Operation-2: Click on category information (Item-2) to go to a specific category page
+- Operation-1: Click Item-1 to open modal to create new category
+- Operation-2: Item-2 indicates category information (name, thumbnail, number of photos)
 
 # Create category modal
 ### Term
@@ -190,11 +190,10 @@ This modal is used to create new category.
 - Item-4: Submit button
 
 ### Operation Description
-- Operation-1: Category name (Item-1) and type new category name to change
-- Operation-2: Category memo (Item-2) and type new category memo to change
-- Operation-3: List of photos that user can choose to make thumbnail (Item-3)
-- Operation-4: Click on submit button (Item-4) to save changes
-- Operation-5: Click on a photo (Item-3) to choose it as thumbnail
+- Operation-1: Click on Item-1 and type new category name to change category name
+- Operation-2: Click on Item-2 and type new category memo to change category memo
+- Operation-3: Item-3 indicates list of photos that user can choose to make thumbnail and click on one of them to choose it as thumbnail
+- Operation-4: Click Item-4 to create new category and save to database
 - Operation-6: Click outside modal to close modal
 
 
