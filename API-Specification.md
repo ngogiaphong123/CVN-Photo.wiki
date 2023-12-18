@@ -30,11 +30,11 @@ POST /auth/register
 Description: Register a new user with the given credentials.
 Body:
 
-| Body          | Type     | Constraints                          |
-| :------------ | :------- | :----------------------------------- |
-| `displayName` | `string` | Must be between 3 and 32 characters. |
-| `password`    | `string` | Must be between 8 and 32 characters. |
-| `email`       | `string` | Must be email format.                |
+| Body          | Type     | Constraints                                                                                          |
+| :------------ | :------- | :--------------------------------------------------------------------------------------------------- |
+| `displayName` | `string` | Must be between 3 and 24 characters.                                                                 |
+| `password`    | `string` | Must be between 8 and 32 characters and contain at least one lowercase letter, one uppercase letter. |
+| `email`       | `string` | Must be email format.                                                                                |
 
 Response:
 ```json
@@ -60,7 +60,7 @@ Response status codes:
 | Status code | Message                 | Description                                                                                   |
 | :---------- | :---------------------- | :-------------------------------------------------------------------------------------------- |
 | `201`       | `Register successfully` | The user has been registered successfully.                                                    |
-| `400`       | `Bad request`           | The request body is invalid.                                                                  |
+| `400`       | `Validation Failed`     | The request body violates the validation rules listed above.                                  |
 | `400`       | `Email already exists`  | The email has been used by another user.                                                      |
 | `500`       | `Internal server error` | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
@@ -71,10 +71,10 @@ POST /auth/login
 Description: Login with the given credentials.
 Body:
 
-| Body       | Type     | Constraints                          |
-| :--------- | :------- | :----------------------------------- |
-| `password` | `string` | Must be between 8 and 32 characters. |
-| `email`    | `string` | Must be email format.                |
+| Body       | Type     | Constraints                                                                                          |
+| :--------- | :------- | :--------------------------------------------------------------------------------------------------- |
+| `password` | `string` | Must be between 8 and 32 characters and contain at least one lowercase letter, one uppercase letter. |
+| `email`    | `string` | Must be email format.                                                                                |
 
 Response:
 ```json
@@ -101,7 +101,7 @@ Response status codes:
 | Status code | Message                 | Description                                                                                   |
 | :---------- | :---------------------- | :-------------------------------------------------------------------------------------------- |
 | `200`       | `Login successfully`    | The user has been logged in successfully.                                                     |
-| `400`       | `Bad request`           | The request body is invalid.                                                                  |
+| `400`       | `Validation Failed`     | The request body violates the validation rules listed above.                                  |
 | `400`       | `Email not found`       | The email does not exist.                                                                     |
 | `400`       | `Incorrect password`    | The password is incorrect.                                                                    |
 | `500`       | `Internal server error` | The server encountered an unexpected condition that prevented it from fulfilling the request. |
@@ -135,8 +135,8 @@ Response status codes:
 | Status code | Message                 | Description                                                                                   |
 | :---------- | :---------------------- | :-------------------------------------------------------------------------------------------- |
 | `200`       | `Get me successfully`   | The user information has been retrieved successfully.                                         |
-| `401`       | `Unauthorized`          | The access token is invalid.                                                                  |
-| `401`       | `Unauthorized`          | The access token is expired.                                                                  |
+| `401`       | `Invalid Access Token`  | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`  | The access token is expired.                                                                  |
 | `500`       | `Internal server error` | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
 ### 4. Refresh token
@@ -164,8 +164,8 @@ Response status codes:
 | Status code | Message                 | Description                                                                                   |
 | :---------- | :---------------------- | :-------------------------------------------------------------------------------------------- |
 | `200`       | `Refresh token`         | The access token has been refreshed successfully.                                             |
-| `400`       | `Bad request`           | The request body is invalid.                                                                  |
-| `401`       | `Unauthorized`          | The refresh token is invalid.                                                                 |
+| `400`       | `Validation Failed`     | The request body violates the validation rules listed above.                                  |
+| `401`       | `Invalid Refresh Token` | The refresh token is invalid.                                                                 |
 | `500`       | `Internal server error` | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
 ### 5. Logout
@@ -192,8 +192,8 @@ Response status codes:
 | Status code | Message                 | Description                                                                                   |
 | :---------- | :---------------------- | :-------------------------------------------------------------------------------------------- |
 | `200`       | `Logout successfully`   | The user has been logged out successfully.                                                    |
-| `401`       | `Unauthorized`          | The access token is invalid.                                                                  |
-| `401`       | `Unauthorized`          | The access token is expired.                                                                  |
+| `401`       | `Invalid Access Token`  | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`  | The access token is expired.                                                                  |
 | `500`       | `Internal server error` | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
 ### 6. Upload Avatar
@@ -230,9 +230,9 @@ Response status codes:
 | Status code | Message                 | Description                                                                                   |
 | :---------- | :---------------------- | :-------------------------------------------------------------------------------------------- |
 | `200`       | `Upload avatar`         | The avatar has been uploaded successfully.                                                    |
-| `400`       | `Bad request`           | The request body is invalid.                                                                  |
-| `401`       | `Unauthorized`          | The access token is invalid.                                                                  |
-| `401`       | `Unauthorized`          | The access token is expired.                                                                  |
+| `400`       | `Validation Failed`     | The request body violates the validation rules listed above.                                  |
+| `401`       | `Invalid Access Token`  | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`  | The access token is expired.                                                                  |
 | `500`       | `Internal server error` | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
 ### 7. Update Profile
@@ -247,7 +247,7 @@ Bearer ${accessToken}
 Body:
 | Body          | Type     | Constraints                          |
 | :------------ | :------- | :----------------------------------- |
-| `displayName` | `string` | Must be between 3 and 32 characters. |
+| `displayName` | `string` | Must be between 3 and 24 characters. |
 
 Response:
 ```json
@@ -269,9 +269,9 @@ Response status codes:
 | Status code | Message                 | Description                                                                                   |
 | :---------- | :---------------------- | :-------------------------------------------------------------------------------------------- |
 | `200`       | `Update profile`        | The profile has been updated successfully.                                                    |
-| `400`       | `Bad request`           | The request body is invalid.                                                                  |
-| `401`       | `Unauthorized`          | The access token is invalid.                                                                  |
-| `401`       | `Unauthorized`          | The access token is expired.                                                                  |
+| `400`       | `Validation Failed`     | The request body violates the validation rules listed above.                                  |
+| `401`       | `Invalid Access Token`  | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`  | The access token is expired.                                                                  |
 | `500`       | `Internal server error` | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
 ### 8. Get User Categories
@@ -313,10 +313,10 @@ Response:
 Response status codes:
 | Status code | Message                          | Description                                                                                   |
 | :---------- | :------------------------------- | :-------------------------------------------------------------------------------------------- |
-| 200         | Get user categories successfully | The user categories have been retrieved successfully.                                         |
-| 401         | Unauthorized                     | The access token is invalid.                                                                  |
-| 401         | Unauthorized                     | The access token is expired.                                                                  |
-| 500         | Internal server error            | The server encountered an unexpected condition that prevented it from fulfilling the request. |
+| `200`       | Get user categories successfully | The user categories have been retrieved successfully.                                         |
+| `401`       | `Invalid Access Token`           | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`           | The access token is expired.                                                                  |
+| `500`       | Internal server error            | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
 ### 9. Get Photos In Category
 ```http
@@ -379,12 +379,11 @@ Response:
 Response status codes:
 | Status code | Message                          | Description                                                                                   |
 | :---------- | :------------------------------- | :-------------------------------------------------------------------------------------------- |
-| 200         | Get category photos successfully | The category photos have been retrieved successfully.                                         |
-| 401         | Unauthorized                     | The access token is invalid.                                                                  |
-| 401         | Unauthorized                     | The access token is expired.                                                                  |
-| 500         | Internal server error            | The server encountered an unexpected condition that prevented it from fulfilling the request. |
+| `200`       | Get category photos successfully | The category photos have been retrieved successfully.                                         |
+| `401`       | `Invalid Access Token`           | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`           | The access token is expired.                                                                  |
+| `500`       | `Internal server error`          | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 ### 10. Get Photos Not In Category By Page
-<!-- {{host}}/categories/d96794d6-9a90-4056-a5c2-efaafe7d02dd/photos/not-in-category/1/16 -->
 ```http
 GET /categories/${categoryId}/photos/not-in-category/${page}/${limit}
 ```
@@ -431,10 +430,10 @@ Response:
 Response status codes:
 | Status code | Message                          | Description                                                                                   |
 | :---------- | :------------------------------- | :-------------------------------------------------------------------------------------------- |
-| 200         | Get category photos successfully | The category photos have been retrieved successfully.                                         |
-| 401         | Unauthorized                     | The access token is invalid.                                                                  |
-| 401         | Unauthorized                     | The access token is expired.                                                                  |
-| 500         | Internal server error            | The server encountered an unexpected condition that prevented it from fulfilling the request. |
+| `200`       | Get category photos successfully | The category photos have been retrieved successfully.                                         |
+| `401`       | `Invalid Access Token`           | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`           | The access token is expired.                                                                  |
+| `500`       | Internal server error            | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
 ### 11. Create Category
 ```http
@@ -472,13 +471,13 @@ Response:
 ```
 
 Response status codes:
-| Status code | Message                      | Description                                                                                   |
-| :---------- | :--------------------------- | :-------------------------------------------------------------------------------------------- |
-| 201         | Create category successfully | The category has been created successfully.                                                   |
-| 400         | Bad request                  | The request body is invalid.                                                                  |
-| 401         | Unauthorized                 | The access token is invalid.                                                                  |
-| 401         | Unauthorized                 | The access token is expired.                                                                  |
-| 500         | Internal server error        | The server encountered an unexpected condition that prevented it from fulfilling the request. |
+| Status code | Message                        | Description                                                                                   |
+| :---------- | :----------------------------- | :-------------------------------------------------------------------------------------------- |
+| `201`       | `Create category successfully` | The category has been created successfully.                                                   |
+| `400`       | `Validation Failed`            | The request body violates the validation rules listed above.                                  |
+| `401`       | `Invalid Access Token`         | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`         | The access token is expired.                                                                  |
+| `500`       | `Internal server error`        | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
 ### 12. Update Category
 ```http
@@ -517,13 +516,13 @@ Response:
 ```
 
 Response status codes:
-| Status code | Message                      | Description                                                                                   |
-| :---------- | :--------------------------- | :-------------------------------------------------------------------------------------------- |
-| 200         | Update category successfully | The category has been updated successfully.                                                   |
-| 400         | Bad request                  | The request body is invalid.                                                                  |
-| 401         | Unauthorized                 | The access token is invalid.                                                                  |
-| 401         | Unauthorized                 | The access token is expired.                                                                  |
-| 500         | Internal server error        | The server encountered an unexpected condition that prevented it from fulfilling the request. |
+| Status code | Message                        | Description                                                                                   |
+| :---------- | :----------------------------- | :-------------------------------------------------------------------------------------------- |
+| `200`       | `Update category successfully` | The category has been updated successfully.                                                   |
+| `400`       | `Bad request`                  | The request body is invalid.                                                                  |
+| `401`       | `Invalid Access Token`         | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`         | The access token is expired.                                                                  |
+| `500`       | `Internal server error`        | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
 ### 13. Delete Category
 ```http
@@ -544,12 +543,12 @@ Response:
 ```
 
 Response status codes:
-| Status code | Message                      | Description                                                                                   |
-| :---------- | :--------------------------- | :-------------------------------------------------------------------------------------------- |
-| 200         | Delete category successfully | The category has been deleted successfully.                                                   |
-| 401         | Unauthorized                 | The access token is invalid.                                                                  |
-| 401         | Unauthorized                 | The access token is expired.                                                                  |
-| 500         | Internal server error        | The server encountered an unexpected condition that prevented it from fulfilling the request. |
+| Status code | Message                        | Description                                                                                   |
+| :---------- | :----------------------------- | :-------------------------------------------------------------------------------------------- |
+| `200`       | `Delete category successfully` | The category has been deleted successfully.                                                   |
+| `401`       | `Invalid Access Token`         | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`         | The access token is expired.                                                                  |
+| `500`       | `Internal server error`        | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
 ### 14. Get Photos
 ```http
@@ -618,12 +617,12 @@ Response:
 }
 ```
 Response status codes:
-| Status code | Message                      | Description                                                                                   |
-| :---------- | :--------------------------- | :-------------------------------------------------------------------------------------------- |
-| 200         | Get user photos successfully | The user photos have been retrieved successfully.                                             |
-| 401         | Unauthorized                 | The access token is invalid.                                                                  |
-| 401         | Unauthorized                 | The access token is expired.                                                                  |
-| 500         | Internal server error        | The server encountered an unexpected condition that prevented it from fulfilling the request. |
+| Status code | Message                        | Description                                                                                   |
+| :---------- | :----------------------------- | :-------------------------------------------------------------------------------------------- |
+| `200`       | `Get user photos successfully` | The user photos have been retrieved successfully.                                             |
+| `401`       | `Invalid Access Token`         | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`         | The access token is expired.                                                                  |
+| `500`       | `Internal server error`        | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 ### 15. Get Photo By Page
 ```http
 GET /photos/${page}/${limit}
@@ -662,12 +661,12 @@ Response:
             "takenAt": "2023-12-05 07:35:58.
 ```
 Response status codes:
-| Status code | Message                      | Description                                                                                   |
-| :---------- | :--------------------------- | :-------------------------------------------------------------------------------------------- |
-| 200         | Get user photos successfully | The user photos have been retrieved successfully.                                             |
-| 401         | Unauthorized                 | The access token is invalid.                                                                  |
-| 401         | Unauthorized                 | The access token is expired.                                                                  |
-| 500         | Internal server error        | The server encountered an unexpected condition that prevented it from fulfilling the request. |
+| Status code | Message                        | Description                                                                                   |
+| :---------- | :----------------------------- | :-------------------------------------------------------------------------------------------- |
+| `200`       | `Get user photos successfully` | The user photos have been retrieved successfully.                                             |
+| `401`       | `Invalid Access Token`         | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`         | The access token is expired.                                                                  |
+| `500`       | `Internal server error`        | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
 
 ### 16. Get Photo
@@ -699,12 +698,12 @@ Response:
 }
 ```
 Response status codes:
-| Status code | Message                | Description                                                                                   |
-| :---------- | :--------------------- | :-------------------------------------------------------------------------------------------- |
-| 200         | Get photo successfully | The photo has been retrieved successfully.                                                    |
-| 401         | Unauthorized           | The access token is invalid.                                                                  |
-| 401         | Unauthorized           | The access token is expired.                                                                  |
-| 500         | Internal server error  | The server encountered an unexpected condition that prevented it from fulfilling the request. |
+| Status code | Message                  | Description                                                                                   |
+| :---------- | :----------------------- | :-------------------------------------------------------------------------------------------- |
+| `200`       | `Get photo successfully` | The photo has been retrieved successfully.                                                    |
+| `401`       | `Invalid Access Token`   | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`   | The access token is expired.                                                                  |
+| `500`       | `Internal server error`  | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
 ### 17. Upload Photo
 ```http
@@ -752,11 +751,11 @@ Response:
 Response status codes:
 | Status code | Message                    | Description                                                                                   |
 | :---------- | :------------------------- | :-------------------------------------------------------------------------------------------- |
-| 201         | Upload photos successfully | The photos have been uploaded successfully.                                                   |
-| 400         | Bad request                | The request body is invalid.                                                                  |
-| 401         | Unauthorized               | The access token is invalid.                                                                  |
-| 401         | Unauthorized               | The access token is expired.                                                                  |
-| 500         | Internal server error      | The server encountered an unexpected condition that prevented it from fulfilling the request. |
+| `201`       | Upload photos successfully | The photos have been uploaded successfully.                                                   |
+| `400`       | `Validation Failed`        | The request body violates the validation rules listed above.                                  |
+| `401`       | `Invalid Access Token`     | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`     | The access token is expired.                                                                  |
+| `500`       | `Internal server error`    | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
 ### 18. Update Photo
 ```http
@@ -768,11 +767,10 @@ Authorization header:
 Bearer ${accessToken}
 ```
 Body:
-| Body          | Type     | Constraints                          |
-| :------------ | :------- | :----------------------------------- |
-| `name`        | `string` | Must be between 3 and 32 characters. |
-| `description` | `string` | None.                                |
-| `takenAt`     | `string` | None.                                |
+| Body          | Type     | Constraints                     |
+| :------------ | :------- | :------------------------------ |
+| `description` | `string` | None.                           |
+| `takenAt`     | `string` | In format `YYYY-MM-DD HH:mm:ss` |
 
 Response:
 ```json
@@ -795,13 +793,13 @@ Response:
 ```
 
 Response status codes:
-| Status code | Message                   | Description                                                                                   |
-| :---------- | :------------------------ | :-------------------------------------------------------------------------------------------- |
-| 200         | Update photo successfully | The photo has been updated successfully.                                                      |
-| 400         | Bad request               | The request body is invalid.                                                                  |
-| 401         | Unauthorized              | The access token is invalid.                                                                  |
-| 401         | Unauthorized              | The access token is expired.                                                                  |
-| 500         | Internal server error     | The server encountered an unexpected condition that prevented it from fulfilling the request. |
+| Status code | Message                     | Description                                                                                   |
+| :---------- | :-------------------------- | :-------------------------------------------------------------------------------------------- |
+| `200`       | `Update photo successfully` | The photo has been updated successfully.                                                      |
+| `400`       | `Validation Failed`         | The request body violates the validation rules listed above.                                  |
+| `401`       | `Invalid Access Token`      | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`      | The access token is expired.                                                                  |
+| `500`       | `Internal server error`     | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
 ### 19. Delete Photo
 ```http
@@ -822,12 +820,12 @@ Response:
 ```
 
 Response status codes:
-| Status code | Message                   | Description                                                                                   |
-| :---------- | :------------------------ | :-------------------------------------------------------------------------------------------- |
-| 200         | Delete photo successfully | The photo has been deleted successfully.                                                      |
-| 401         | Unauthorized              | The access token is invalid.                                                                  |
-| 401         | Unauthorized              | The access token is expired.                                                                  |
-| 500         | Internal server error     | The server encountered an unexpected condition that prevented it from fulfilling the request. |
+| Status code | Message                     | Description                                                                                   |
+| :---------- | :-------------------------- | :-------------------------------------------------------------------------------------------- |
+| `200`       | `Delete photo successfully` | The photo has been deleted successfully.                                                      |
+| `401`       | `Invalid Access Token`      | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`      | The access token is expired.                                                                  |
+| `500`       | `Internal server error`     | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
 ### 20. Add Photo To Category
 ```http
@@ -857,15 +855,14 @@ Response:
 ```
 
 Response status codes:
-| Status code | Message                            | Description                                                                                   |
-| :---------- | :--------------------------------- | :-------------------------------------------------------------------------------------------- |
-| 201         | Add photo to category successfully | The photo has been added to the category successfully.                                        |
-| 400         | Bad request                        | The request body is invalid.                                                                  |
-| 400         | Bad request                        | The photo is already in the category.                                                         |
-| 400         | Bad request                        | The photo or category does not exist.                                                         |
-| 401         | Unauthorized                       | The access token is invalid.                                                                  |
-| 401         | Unauthorized                       | The access token is expired.                                                                  |
-| 500         | Internal server error              | The server encountered an unexpected condition that prevented it from fulfilling the request. |
+| Status code | Message                              | Description                                                                                   |
+| :---------- | :----------------------------------- | :-------------------------------------------------------------------------------------------- |
+| `201`       | `Add photo to category successfully` | The photo has been added to the category successfully.                                        |
+| `400`       | `Validation Failed`                  | The request body violates the validation rules listed above.                                  |
+| `400`       | `Photo or category not found`        | The photo or category does not exist.                                                         |
+| `401`       | `Invalid Access Token`               | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`               | The access token is expired.                                                                  |
+| `500`       | `Internal server error`              | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
 
 ### 21. Remove Photo From Category
@@ -895,11 +892,11 @@ Response:
 Response status codes:
 | Status code | Message                                 | Description                                                                                   |
 | :---------- | :-------------------------------------- | :-------------------------------------------------------------------------------------------- |
-| 200         | Remove photo from category successfully | The photo has been removed from the category successfully.                                    |
-| 400         | Bad request                             | The request body is invalid.                                                                  |
-| 400         | Bad request                             | The photo is not in the category.                                                             |
-| 400         | Bad request                             | Cannot remove photo from `unassigned` category                                                |
-| 401         | Unauthorized                            | The access token is invalid.                                                                  |
-| 401         | Unauthorized                            | The access token is expired.                                                                  |
-| 500         | Internal server error                   | The server encountered an unexpected condition that prevented it from fulfilling the request. |
+| `200`       | Remove photo from category successfully | The photo has been removed from the category successfully.                                    |
+| `400`       | Validation Failed                       | The request body violates the validation rules listed above.                                  |
+| `400`       | Photo or category not found             | The photo or category does not exist.                                                         |
+| `400`       | Bad request                             | Cannot remove photo from `unassigned` category                                                |
+| `401`       | `Invalid Access Token`                  | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`                  | The access token is expired.                                                                  |
+| `500`       | Internal server error                   | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
