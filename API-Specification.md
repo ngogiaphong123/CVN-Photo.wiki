@@ -30,11 +30,11 @@ POST /auth/register
 Description: Register a new user with the given credentials.
 Body:
 
-| Body          | Type     | Constraints                                                                                          |
-| :------------ | :------- | :--------------------------------------------------------------------------------------------------- |
-| `displayName` | `string` | Must be between 3 and 24 characters.                                                                 |
-| `password`    | `string` | Must be between 8 and 32 characters and contain at least one lowercase letter, one uppercase letter. |
-| `email`       | `string` | Must be email format.                                                                                |
+| Body          | Type     | Constraints                                                                                                         |
+| :------------ | :------- | :------------------------------------------------------------------------------------------------------------------ |
+| `displayName` | `string` | Must be between 3 and 24 characters.                                                                                |
+| `password`    | `string` | Must be between 8 and 32 characters and contain at least one lowercase letter, one uppercase letter and one number. |
+| `email`       | `string` | Must be email format.                                                                                               |
 
 Response:
 ```json
@@ -71,10 +71,10 @@ POST /auth/login
 Description: Login with the given credentials.
 Body:
 
-| Body       | Type     | Constraints                                                                                          |
-| :--------- | :------- | :--------------------------------------------------------------------------------------------------- |
-| `password` | `string` | Must be between 8 and 32 characters and contain at least one lowercase letter, one uppercase letter. |
-| `email`    | `string` | Must be email format.                                                                                |
+| Body       | Type     | Constraints                                                                                                         |
+| :--------- | :------- | :------------------------------------------------------------------------------------------------------------------ |
+| `password` | `string` | Must be between 8 and 32 characters and contain at least one lowercase letter, one uppercase letter and one number. |
+| `email`    | `string` | Must be email format.                                                                                               |
 
 Response:
 ```json
