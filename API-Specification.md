@@ -898,5 +898,5 @@ Response status codes:
 | `400`       | Bad request                             | Cannot remove photo from `unassigned` category                                                |
 | `401`       | `Invalid Access Token`                  | The access token is invalid.                                                                  |
 | `401`       | `Expired Access Token`                  | The access token is expired.                                                                  |
-| `500`       | Internal server error                   | The server encountered an unexpected condition that prevented it from fulfilling the request. |
+| `500`       | `Internal server error`                   | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
