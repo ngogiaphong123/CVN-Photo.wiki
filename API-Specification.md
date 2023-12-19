@@ -389,8 +389,8 @@ GET /categories/${categoryId}/photos/not-in-category/pagination?page=${page}&lim
 ```
 Description: Get all photos not in the given category by page.
 Authorization header:
-```http
-"Bearer ${accessToken}"
+```
+Bearer ${accessToken}
 ```
 Response:
 ```json
@@ -430,10 +430,10 @@ Response:
 Response status codes:
 | Status code | Message                          | Description                                                                                   |
 | :---------- | :------------------------------- | :-------------------------------------------------------------------------------------------- |
-| `200`       | Get category photos successfully | The category photos have been retrieved successfully.                                         |
+| `200`       | `Get category photos successfully` | The category photos have been retrieved successfully.                                         |
 | `401`       | `Invalid Access Token`           | The access token is invalid.                                                                  |
 | `401`       | `Expired Access Token`           | The access token is expired.                                                                  |
-| `500`       | Internal server error            | The server encountered an unexpected condition that prevented it from fulfilling the request. |
+| `500`       | `Internal server error`            | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
 ### 11. Create Category
 ```http
@@ -658,7 +658,10 @@ Response:
             "publicId": "web-photo/127ea5dc-d33f-4c73-ade7-6f24bf686b67/mq2jxl6tznr08xsvz5gs",
             "size": "55823",
             "userId": "127ea5dc-d33f-4c73-ade7-6f24bf686b67",
-            "takenAt": "2023-12-05 07:35:58".
+            "takenAt": "2023-12-05 07:35:58"
+        }
+    ]
+}
 ```
 Response status codes:
 | Status code | Message                        | Description                                                                                   |
@@ -749,13 +752,13 @@ Response:
 }
 ```
 Response status codes:
-| Status code | Message                    | Description                                                                                   |
-| :---------- | :------------------------- | :-------------------------------------------------------------------------------------------- |
-| `201`       | Upload photos successfully | The photos have been uploaded successfully.                                                   |
-| `400`       | `Validation Failed`        | The request body violates the validation rules listed above.                                  |
-| `401`       | `Invalid Access Token`     | The access token is invalid.                                                                  |
-| `401`       | `Expired Access Token`     | The access token is expired.                                                                  |
-| `500`       | `Internal server error`    | The server encountered an unexpected condition that prevented it from fulfilling the request. |
+| Status code | Message                      | Description                                                                                   |
+| :---------- | :--------------------------- | :-------------------------------------------------------------------------------------------- |
+| `201`       | `Upload photos successfully` | The photos have been uploaded successfully.                                                   |
+| `400`       | `Validation Failed`          | The request body violates the validation rules listed above.                                  |
+| `401`       | `Invalid Access Token`       | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`       | The access token is expired.                                                                  |
+| `500`       | `Internal server error`      | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 
 ### 18. Update Photo
 ```http
@@ -890,13 +893,12 @@ Response:
 ```
 
 Response status codes:
-| Status code | Message                                 | Description                                                                                   |
-| :---------- | :-------------------------------------- | :-------------------------------------------------------------------------------------------- |
-| `200`       | Remove photo from category successfully | The photo has been removed from the category successfully.                                    |
-| `400`       | Validation Failed                       | The request body violates the validation rules listed above.                                  |
-| `400`       | Photo or category not found             | The photo or category does not exist.                                                         |
-| `400`       | Bad request                             | Cannot remove photo from `unassigned` category                                                |
-| `401`       | `Invalid Access Token`                  | The access token is invalid.                                                                  |
-| `401`       | `Expired Access Token`                  | The access token is expired.                                                                  |
+| Status code | Message                                   | Description                                                                                   |
+| :---------- | :---------------------------------------- | :-------------------------------------------------------------------------------------------- |
+| `200`       | `Remove photo from category successfully` | The photo has been removed from the category successfully.                                    |
+| `400`       | `Validation Failed`                       | The request body violates the validation rules listed above.                                  |
+| `400`       | `Photo or category not found`             | The photo or category does not exist.                                                         |
+| `400`       | `Bad request`                             | Cannot remove photo from `unassigned` category                                                |
+| `401`       | `Invalid Access Token`                    | The access token is invalid.                                                                  |
+| `401`       | `Expired Access Token`                    | The access token is expired.                                                                  |
 | `500`       | `Internal server error`                   | The server encountered an unexpected condition that prevented it from fulfilling the request. |
-
