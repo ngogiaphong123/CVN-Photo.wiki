@@ -385,7 +385,7 @@ Response status codes:
 | `500`       | `Internal server error`          | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 ### 10. Get Photos Not In Category By Page
 ```http
-GET /categories/${categoryId}/photos/not-in-category/${page}/${limit}
+GET /categories/${categoryId}/photos/not-in-category/pagination?page=${page}&limit={limit}
 ```
 Description: Get all photos not in the given category by page.
 Authorization header:
@@ -625,7 +625,7 @@ Response status codes:
 | `500`       | `Internal server error`        | The server encountered an unexpected condition that prevented it from fulfilling the request. |
 ### 15. Get Photo By Page
 ```http
-GET /photos/${page}/${limit}
+GET /photos/pagination?page=${page}&limit={limit}
 ```
 Description: Get photos by page and limit.
 Authorization header:
@@ -658,7 +658,7 @@ Response:
             "publicId": "web-photo/127ea5dc-d33f-4c73-ade7-6f24bf686b67/mq2jxl6tznr08xsvz5gs",
             "size": "55823",
             "userId": "127ea5dc-d33f-4c73-ade7-6f24bf686b67",
-            "takenAt": "2023-12-05 07:35:58.
+            "takenAt": "2023-12-05 07:35:58".
 ```
 Response status codes:
 | Status code | Message                        | Description                                                                                   |
