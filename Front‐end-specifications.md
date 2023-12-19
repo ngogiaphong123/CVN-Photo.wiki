@@ -11,7 +11,7 @@ This page is used to display information about the system.
 - Item-2: Button to go to login page
 ### Operation Description
 - Operation-1: Click on Item-1 to go to login page
-- Operation-2: Click on Item-2 to go to register page
+- Operation-2: Click on Item-2 to go to login page
 ## Register page
 ### Term
 User not logged in
@@ -279,3 +279,4 @@ This modal is used to change avatar.
 - Operation-1: Click on Item-1 to open file system to choose new avatar
 - Operation-2: Click on Item-2 to remove current avatar
 - Operation-3: Click outside modal to close modal
+
