@@ -51,6 +51,39 @@ User can login to the system by using email and password.
 - Operation-2: Item-2 indicates password of user, user type their password to change
 - Operation-3: User click on Item-3 to go to register page
 - Operation-4: User click on Item-4 to submit login form and login to the system
+## Profile page
+### Term
+User logged in
+### Profile Page Screen
+![Group 1](https://github.com/ngogiaphong123/CVN-Photo/assets/76879620/81461970-687b-463f-a1bc-d919fb70dd47)
+### Summary
+This page is used to display information of user.
+### Item Description
+- Item-1: Avatar of user
+- Item-2: Email of user
+- Item-3: Full name of user
+- Item-4: Submit button
+
+### Operation Description
+- Operation-1: Click on Item-1 to open modal to change avatar
+- Operation-2: Item-2 indicates email of user, user type their email to change
+- Operation-3: Item-3 indicates full name of user, user type their full name to change
+- Operation-4: Click on Item-4 to submit changes and save to database
+# Change avatar modal
+### Term
+User logged in and user want to change avatar
+### Change avatar modal Screen
+![Change profile drawio](https://github.com/ngogiaphong123/CVN-Photo/assets/76879620/5395fb2d-1f26-4f59-8705-b7ba86c69307)
+### Summary
+This modal is used to change avatar.
+### Item Description
+- Item-1: Upload new avatar button
+- Item-2: Remove current avatar button
+### Operation Description
+- Operation-1: Click on Item-1 to open file system to choose new avatar
+- Operation-2: Click on Item-2 to remove current avatar
+- Operation-3: Click outside modal to close modal
+
 ## Photos page
 ### Term
 User logged in
@@ -117,26 +150,7 @@ This modal is used to delete category.
 - Operation-2: Click on Item-2 to close modal
 - Operation-3: Click outside modal to close modal
 
-## Profile page
-### Term
-User logged in
-### Profile Page Screen
-![Group 1](https://github.com/ngogiaphong123/CVN-Photo/assets/76879620/81461970-687b-463f-a1bc-d919fb70dd47)
-### Summary
-This page is used to display information of user.
-### Item Description
-- Item-1: Avatar of user
-- Item-2: Email of user
-- Item-3: Full name of user
-- Item-4: Submit button
-
-### Operation Description
-- Operation-1: Click on Item-1 to open modal to change avatar
-- Operation-2: Item-2 indicates email of user, user type their email to change
-- Operation-3: Item-3 indicates full name of user, user type their full name to change
-- Operation-4: Click on Item-4 to submit changes and save to database
-
-# Photo detail page
+## Photo detail page
 ### Term
 User logged in
 ### Photo Detail Page Screen
@@ -166,7 +180,7 @@ This page is used to display photo detail.
 - Operation-8: Item-8 indicates photo name
 - Operation-9: Item-9 indicates photo date taken and click on it to open modal to change date taken
 - Operation-10: Item-10 indicates photo size
-# Delete photo modal
+## Delete photo modal
 ### Term
 User logged in and user want to delete photo
 ### Delete photo modal Screen
@@ -181,8 +195,7 @@ This modal is used to delete photo.
 - Operation-2: Click on Item-2 to close modal
 - Operation-3: Click outside modal to close modal
 
-
-# Change date taken modal
+## Change date taken modal
 ### Term
 User logged in and user want to change date taken of photo
 ### Change date taken modal Screen
@@ -218,7 +231,7 @@ This page is used to display photos of a specific category.
 - Operation-5: Item-5 indicates the date that category updated
 - Operation-6: Item-6 indicates list of photos that belong to this category
 - Operation-7: Click on one of photos (Item-6) to go to photo detail page
-# Categories page
+## Categories page
 ### Term
 User logged in
 ### Categories Page Screen
@@ -233,7 +246,7 @@ This page is used to display categories that user created before.
 - Operation-1: Click Item-1 to open modal to create new category
 - Operation-2: Item-2 indicates category information (name, thumbnail, number of photos)
 
-# Create category modal
+## Create category modal
 ### Term
 User logged in and user want to create new category
 ### Create category modal Screen
@@ -252,7 +265,7 @@ This modal is used to create new category.
 - Operation-3: Item-3 indicates list of photos that user can choose to make thumbnail and click on one of them to choose it as thumbnail
 - Operation-4: Click Item-4 to create new category and save to database
 - Operation-6: Click outside modal to close modal
-# Context menu when user right click on photo in category
+## Context menu when user right click on photo in category
 ### Term
 User logged in and user want to delete photo in category
 ### Context menu when user right click on photo in category Screen
@@ -264,19 +277,4 @@ This context menu is used to delete photo in category.
 ### Operation Description
 - Operation-1: Click on Item-1 to delete photo and save to database
 - Operation-2: Click outside context menu to close context menu
-
-# Change avatar modal
-### Term
-User logged in and user want to change avatar
-### Change avatar modal Screen
-![Change profile drawio](https://github.com/ngogiaphong123/CVN-Photo/assets/76879620/5395fb2d-1f26-4f59-8705-b7ba86c69307)
-### Summary
-This modal is used to change avatar.
-### Item Description
-- Item-1: Upload new avatar button
-- Item-2: Remove current avatar button
-### Operation Description
-- Operation-1: Click on Item-1 to open file system to choose new avatar
-- Operation-2: Click on Item-2 to remove current avatar
-- Operation-3: Click outside modal to close modal
 
