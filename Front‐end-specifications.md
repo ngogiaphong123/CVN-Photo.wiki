@@ -76,6 +76,47 @@ This page is used to display photos of users, list of categories that user creat
 - Operation-6: Click on Item-6 to go to photos page
 - Operation-7: Click on Item-7 to go to categories page
 - Operation-8: Item-8 indicates list of categories that user created before
+# Hover on a photo 
+### Term
+User logged in and user hover on a photo
+### Hover on a photo Screen
+![Image Like drawio](https://github.com/ngogiaphong123/CVN-Photo/assets/76879620/7c25c229-4ee6-4803-8e84-52cd5fed06cd)
+### Summary
+This hover is used to display a favorite button.
+### Item Description
+- Item-1: Favorite button
+### Operation Description
+- Operation-1: Click on Item-1 to add photo to favorite or remove photo from favorite and save to database
+- Operation-2: Click into photo to go to photo detail page
+# Context menu when user right click on category
+### Term
+User logged in and user want to delete category
+### Context menu when user right click on category Screen
+![Delete Category Right Click drawio](https://github.com/ngogiaphong123/CVN-Photo/assets/76879620/d16394f5-4caa-4dd3-a07e-45660b4662fd)
+
+### Summary
+This context menu is used to delete category.
+### Item Description
+- Item-1: Delete category button
+### Operation Description
+- Operation-1: Click on Item-1 to delete category and save to database
+- Operation-2: Click outside context menu to close context menu
+# Delete category modal
+### Term
+User logged in and user want to delete category
+### Delete category modal Screen
+![DeleteCategory drawio](https://github.com/ngogiaphong123/CVN-Photo/assets/76879620/8ea1c2ae-c5b6-41e3-8b18-e81fe0bdd208)
+### Summary
+This modal is used to delete category.
+### Item Description
+- Item-1: Delete button
+- Item-2: Cancel button
+
+### Operation Description
+- Operation-1: Click on Item-1 to delete category and save to database
+- Operation-2: Click on Item-2 to close modal
+- Operation-3: Click outside modal to close modal
+
 ## Profile page
 ### Term
 User logged in
@@ -125,6 +166,22 @@ This page is used to display photo detail.
 - Operation-8: Item-8 indicates photo name
 - Operation-9: Item-9 indicates photo date taken and click on it to open modal to change date taken
 - Operation-10: Item-10 indicates photo size
+# Delete photo modal
+### Term
+User logged in and user want to delete photo
+### Delete photo modal Screen
+![Delete Photo drawio](https://github.com/ngogiaphong123/CVN-Photo/assets/76879620/588d069c-3a13-4753-8d28-5f6577435fc9)
+### Summary
+This modal is used to delete photo.
+### Item Description
+- Item-1: Delete button
+- Item-2: Cancel button
+### Operation Description
+- Operation-1: Click on Item-1 to delete photo and save to database
+- Operation-2: Click on Item-2 to close modal
+- Operation-3: Click outside modal to close modal
+
+
 # Change date taken modal
 ### Term
 User logged in and user want to change date taken of photo
@@ -195,6 +252,30 @@ This modal is used to create new category.
 - Operation-3: Item-3 indicates list of photos that user can choose to make thumbnail and click on one of them to choose it as thumbnail
 - Operation-4: Click Item-4 to create new category and save to database
 - Operation-6: Click outside modal to close modal
+# Context menu when user right click on photo in category
+### Term
+User logged in and user want to delete photo in category
+### Context menu when user right click on photo in category Screen
+![deletePhotoFromCate drawio](https://github.com/ngogiaphong123/CVN-Photo/assets/76879620/7416c3e5-619d-47a5-a257-828693cc3b1d)
+### Summary
+This context menu is used to delete photo in category.
+### Item Description
+- Item-1: Delete photo button
+### Operation Description
+- Operation-1: Click on Item-1 to delete photo and save to database
+- Operation-2: Click outside context menu to close context menu
 
-
-
+# Change avatar modal
+### Term
+User logged in and user want to change avatar
+### Change avatar modal Screen
+![Change profile drawio](https://github.com/ngogiaphong123/CVN-Photo/assets/76879620/5395fb2d-1f26-4f59-8705-b7ba86c69307)
+### Summary
+This modal is used to change avatar.
+### Item Description
+- Item-1: Upload new avatar button
+- Item-2: Remove current avatar button
+### Operation Description
+- Operation-1: Click on Item-1 to open file system to choose new avatar
+- Operation-2: Click on Item-2 to remove current avatar
+- Operation-3: Click outside modal to close modal
