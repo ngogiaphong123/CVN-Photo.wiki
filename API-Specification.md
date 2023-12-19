@@ -390,7 +390,7 @@ GET /categories/${categoryId}/photos/not-in-category/pagination?page=${page}&lim
 Description: Get all photos not in the given category by page.
 Authorization header:
 ```http
-Bearer ${accessToken}
+"Bearer ${accessToken}"
 ```
 Response:
 ```json
